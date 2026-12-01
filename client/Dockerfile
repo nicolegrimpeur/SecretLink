@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # ---------- Stage 2: serve ----------
-FROM nginx:1.30.7-alpine
+FROM nginx:1.30.8-alpine
 
 # Config nginx custom : le vhost, plus le snippet d'en-têtes de sécurité qu'il inclut
 COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf
