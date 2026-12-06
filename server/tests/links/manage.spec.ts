@@ -111,6 +111,17 @@ describe('POST /links/bulk - validation et statuts par item', () => {
     expect(tooMany.body.error.code).toBe('VALIDATION_ERROR');
   });
 
+  it('refuse un corps qui n\'est pas un tableau, même doté d\'un `length` → 400', async () => {
+    const { cookie } = await createSignedInUser(app);
+    const client = api(app, { cookie });
+
+    const arrayLike = await client
+      .post('/links/bulk')
+      .send({ 0: { item_id: 'a', secret: 's' }, length: 1 });
+    expect(arrayLike.status).toBe(400);
+    expect(arrayLike.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
   it('accepte un secret de 4096 caractères, refuse 4097 → 400', async () => {
     const { cookie } = await createSignedInUser(app);
     const client = api(app, { cookie });

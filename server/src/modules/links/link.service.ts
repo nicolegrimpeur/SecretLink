@@ -107,7 +107,9 @@ export class LinkService {
     ip?: string,
     userAgent?: string,
   ): Promise<CreateLinkResult[]> {
-    if (!items || !items.length) {
+    // Explicit runtime check: `items` comes from the request body, and a string would
+    // also have a `length` and pass a truthiness test.
+    if (!Array.isArray(items) || items.length === 0) {
       throw new ValidationError('Array required');
     }
 
