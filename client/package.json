@@ -23,7 +23,7 @@
     "@angular/forms": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
     "@angular/router": "^22.3.2",
-    "@capacitor/core": "^8.6.3",
+    "@capacitor/core": "^9.1.1",
     "@capacitor/preferences": "^8.0.1",
     "@ionic/angular": "^9.0.15",
     "ionicons": "^8.1.1",
