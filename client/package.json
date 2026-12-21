@@ -24,7 +24,7 @@
     "@angular/platform-browser": "^22.3.3",
     "@angular/router": "^22.3.3",
     "@capacitor/core": "^8.6.3",
-    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/preferences": "^9.0.2",
     "@ionic/angular": "^9.0.15",
     "ionicons": "^8.1.1",
     "qrcode": "^1.5.4",
