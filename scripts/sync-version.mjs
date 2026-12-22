@@ -7,7 +7,8 @@ import { execFileSync } from 'child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { version } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'));
 const check = process.argv.includes('--check');
-// Utilisé par le hook npm `version` : ajoute à l'index les fichiers de cette
+// Utilisé par le hook npm `version` : ajoute à l'index le package.json racine
+// (que npm n'indexe pas avec --no-git-tag-version) et les fichiers de cette
 // liste, pour qu'elle reste la seule à maintenir.
 const stage = process.argv.includes('--stage');
 
@@ -67,4 +68,4 @@ for (const { file, read, write } of files) {
 if (!drift) console.log(`Tout est à ${version}`);
 if (check && drift) process.exit(1);
 
-if (stage) execFileSync('git', ['add', '--', ...files.map((f) => f.file)], { cwd: root, stdio: 'inherit' });
+if (stage) execFileSync('git', ['add', '--', 'package.json', ...files.map((f) => f.file)], { cwd: root, stdio: 'inherit' });
