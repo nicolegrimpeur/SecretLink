@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 const rateLimitHandler = (_req: Request, res: Response): void => {
   res.status(429).json({
