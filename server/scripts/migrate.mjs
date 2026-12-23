@@ -68,6 +68,8 @@ async function connect() {
         password: MYSQL_PASSWORD,
         database: MYSQL_DB,
         timezone: 'Z',
+        // Même réglage, et mêmes limites, que le pool de config/database.ts.
+        allowPublicKeyRetrieval: true,
         // Les migrations contiennent plusieurs instructions par fichier. C'est
         // sans risque ICI - le SQL vient du dépôt, jamais d'une entrée
         // utilisateur - et c'est précisément pour ça que le pool applicatif,
