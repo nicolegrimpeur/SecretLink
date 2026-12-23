@@ -23,6 +23,10 @@ export function getPool(): Pool {
       multipleStatements: false,
       namedPlaceholders: true,
       timezone: 'Z',
+      // Sans TLS, caching_sha2_password exige la clé RSA du serveur dès que
+      // MySQL n'a pas l'utilisateur en cache (après chaque redémarrage). Clé non
+      // vérifiée : acceptable sur le réseau Docker interne.
+      allowPublicKeyRetrieval: true,
     });
   }
   return pool;
